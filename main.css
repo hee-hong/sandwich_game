@@ -1,0 +1,318 @@
+body {
+    margin: 0;
+    overflow: hidden; /* 넘치는 부분 잘라냄 */
+    background-color: rgb(255, 205, 205);
+}
+
+
+/* 인트로 전체 화면  */
+.intro_screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 10000;
+   image-rendering: pixelated;
+}
+
+/* 인트로 배경 이미지 */
+.intro_bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+   image-rendering: pixelated;
+  
+}
+
+/* 타이틀 (배경 위에 겹침) */
+
+.intro_title {
+
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 이미지 비율 유지 */
+  z-index: 2;
+  pointer-events: none; /* 클릭 막지 않게 */
+  image-rendering: pixelated;
+}
+
+
+
+/* 텍스트 */
+.intro_text {
+  position: fixed;
+    top: 750px;
+    left: 650px;
+  color: white;
+  font-size: 33px;
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+/* 깜빡이는 효과 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+
+/* 중간 화면 */
+.overlay_screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none; /* 처음엔 숨김 */
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+/* PNG */
+.overlay_img {
+  position: fixed;
+    top: 400px;
+    left: 900px;
+  width: 30%;
+  height: 30%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+
+
+.box {
+    position: fixed;
+    top: 50px;
+    left: 50px;
+}
+
+.frame {
+    position: absolute;
+    top: -40px;
+    left: -30px;
+    width: 670px; /* 프레임 크기에 맞게 */
+    height: auto;
+    z-index: 10;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.game_screen {
+    position: relative;
+    width: 600px; 
+    aspect-ratio: 16 / 9;
+}
+
+.bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+.food_1,
+.food_2 {
+    position: absolute;
+    width: 600px;
+    height: auto;
+    transform: translate(-50%, -50%);
+    image-rendering: pixelated;
+}
+
+.food_1 {
+    top: 49%;
+    left: 50%;
+}
+
+.food_2 {
+    top: 49%;
+    left: 50%;
+}
+
+.under_bar {
+    position: fixed;
+    bottom: -22px;
+    left: 0;
+    width: 1390px;
+    height: auto;
+    z-index: 100;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.side_bar {
+    position: fixed;
+    top: 0;
+    right: -24px;
+    height: 850px;
+    width: auto;
+    transform: scaleX(0.83);
+    transform-origin: right top;
+    z-index: 100;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+
+.fixed-logo {
+  position: fixed;
+  bottom: 0.1px;   /* 아래에서 20px */
+  right: 0.1px;    /* 오른쪽에서 20px */
+  width: 150px;    /* 크기 조절 */
+  height: auto;
+  z-index: 9999;
+}
+
+/* 3단계 효과 스타일 */
+.stage3_effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 9999 !important; /* 가장 위로 강제 고정 */
+    pointer-events: none;
+    display: none; /* 기본 숨김 */
+      image-rendering: pixelated;
+}
+
+/* JS에서 .show 클래스를 추가했을 때 보여지도록 설정 */
+.stage3_effect.show {
+    display: block !important;
+}
+
+/* 미디어 쿼리 - 가로기준 베이컨 */
+@media (min-width: 1500px) {
+  .food_1 {
+    content: url("B1.PNG");
+  }
+}
+
+@media (min-width: 1300px) and (max-width: 1499px) { /* 🔥 1300x 오타 수정 */
+  .food_1 {
+    content: url("B2.PNG");
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1299px) {
+  .food_1 {
+    content: url("B3.PNG");
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .food_1 {
+    content: url("B4.PNG");
+  }
+}
+
+@media (max-width: 999px) {
+  .food_1 {
+    content: url("B5.PNG");
+  }
+}
+
+/* 미디어 쿼리 - 세로 기준 식빵 */
+@media (min-height: 1000px) {
+  .food_2 {
+    content: url("bd1.PNG");
+  }
+}
+
+@media (min-height: 800px) and (max-height: 999px) {
+  .food_2 {
+    content: url("bd2.PNG");
+  }
+}
+
+@media (min-height: 631px) and (max-height: 799px) {
+  .food_2 {
+    content: url("bd3.PNG");
+  }
+}
+
+@media (min-height: 531px) and (max-height: 630px) {
+  .food_2 {
+    content: url("bd4.PNG");
+  }
+}
+
+@media (max-height: 530px) {
+  .food_2 {
+    content: url("bd5.PNG");
+  }
+}
+
+/* 손님 표정 변화 코드 */
+.bg {
+  content: url("1.PNG");
+}
+
+@media (min-width: 1300px) and (max-width: 1499px)
+       and (min-height: 800px) and (max-height: 999px) {
+  .bg {
+    content: url("2.PNG");
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1299px)
+       and (min-height: 800px) and (max-height: 999px) {
+  .bg {
+    content: url("2.PNG");
+  }
+}
+
+@media (min-width: 1300px) and (max-width: 1499px)
+       and (min-height: 631px) and (max-height: 799px) {
+  .bg {
+    content: url("2.PNG");
+  }
+}
+
+/* 가로/세로 모두 3단계일 때만 3.PNG 출력 (AND 조건 유지) */
+@media (min-width: 1200px) and (max-width: 1299px)
+       and (min-height: 631px) and (max-height: 799px) {
+  .bg {
+    content: url("3.PNG");
+  }
+}
+
+/* 당황 */
+@media (min-width: 1000px) and (max-width: 1199px)
+       and (min-height: 530px) {
+  .bg {
+    content: url("4.PNG");
+  }
+}
+
+@media (min-height: 531px) and (max-height: 630px) /* 🔥 531x 오타 수정 */
+       and (min-width: 999px) {
+  .bg {
+    content: url("4.PNG");
+  }
+}
+
+/* 으악 */
+@media (max-width: 999px) {
+  .bg {
+    content: url("5.PNG");
+  }
+}
+
+@media (max-height: 530px) {
+  .bg {
+    content: url("5.PNG");
+  }
+}
